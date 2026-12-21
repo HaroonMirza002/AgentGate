@@ -1,0 +1,27 @@
+{
+  "name": "agentgate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AgentGate: AI Agent Security and Approval Prototype for Vision71 (Synthetic Data Only)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "vitest run",
+    "test:security": "npx tsx scripts/run-security-tests.ts",
+    "seed": "npx tsx scripts/seed.ts",
+    "verify-audit": "npx tsx scripts/verify-audit.ts",
+    "cost-report": "npx tsx scripts/cost-report.ts",
+    "dev:server": "npm run build --workspace=@agentgate/agent-core && npx tsx apps/contacts-agent/src/index.ts",
+    "dev:web": "npm run dev --workspace=apps/web"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
+
